@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تكليف تطبيقات الإنترنت - روبوتات الدردشة</title>
+  <style>
+/* ===================================================
+   ملف التنسيق (style.css)
+   صفحة بحث: التجارة الإلكترونية في مصر
+   =================================================== */
+
+/* ---------- 1) لوحة الألوان ---------- */
+:root {
+  --bg: #f4f7fb;          /* خلفية الصفحة */
+  --card: #ffffff;        /* خلفية البطاقات */
+  --text: #1b2431;        /* لون النص الأساسي */
+  --muted: #4b5a6b;       /* نص ثانوي */
+  --primary: #0b5c8a;     /* اللون الأساسي (أزرق) */
+  --primary-dark: #084664;
+  --primary-solid: #0b5c8a;        /* لون الخلفيات المليانة (أزرار وجداول) */
+  --primary-solid-hover: #084664;
+  --header-from: #084664;          /* تدرج رأس الصفحة */
+  --header-to: #0b5c8a;
+  --accent: #d9822b;      /* لون مميز (برتقالي) */
+  --border: #dbe3ee;
+  --shadow: 0 6px 18px rgba(15, 40, 70, 0.08);
+  --radius: 14px;
+}
+
+/* ألوان الوضع الليلي */
+body.dark {
+  --bg: #0f1620;
+  --card: #17212e;
+  --text: #e8eef6;
+  --muted: #a9b7c7;
+  --primary: #7cc4e8;
+  --primary-dark: #3d8ab3;
+  --primary-solid: #2c7ba3;
+  --primary-solid-hover: #3793c0;
+  --header-from: #0d3a52;
+  --header-to: #1a5b7d;
+  --accent: #f0a94b;
+  --border: #253243;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 2) إعدادات عامة ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 {
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul, ol {
+  margin: 0 0 12px;
+  padding-right: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+a:hover {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- 3) رأس الصفحة ---------- */
+.site-header {
+  background: linear-gradient(135deg, var(--header-from), var(--header-to));
+  color: #ffffff;
+  text-align: center;
+  padding: 48px 0 56px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.site-header h1 {
+  font-size: clamp(1.4rem, 3.2vw, 2.15rem);
+  max-width: 720px;
+  margin: 0 auto 14px;
+}
+
+.subtitle {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  color: #e3f0fa;
+  font-size: 0.98rem;
+}
+
+.meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  color: #d7e9f5;
+}
+
+/* ---------- 4) فهرس الصفحة ---------- */
+.toc {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 24px;
+  margin-top: -32px;
+  position: relative;
+}
+
+.toc h2 {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.toc ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 5) أقسام المحتوى (البطاقات) ---------- */
+main {
+  padding: 32px 0 8px;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  color: var(--primary);
+  font-size: 1.35rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.card h3 {
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+/* شبكة البطاقات الصغيرة (الأنواع) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.mini {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background-color: rgba(11, 92, 138, 0.05);
+}
+
+.mini h3 {
+  color: var(--primary);
+}
+
+.mini p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* صندوق تنبيه */
+.highlight {
+  border-right: 4px solid var(--accent);
+  background-color: rgba(217, 130, 43, 0.09);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 0.96rem;
+}
+
+/* صور توضيحية */
+figure {
+  margin: 18px 0 6px;
+  text-align: center;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- 6) الجدول ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--primary-solid);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(11, 92, 138, 0.05);
+}
+
+/* ---------- 7) قسم التفاعل والأزرار ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--primary-solid);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+  background-color: var(--primary-solid-hover);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background-color: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+button.secondary:hover {
+  background-color: rgba(11, 92, 138, 0.1);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* رسالة الترحيب (مخفية لحد ما يتضغط الزرار) */
+#welcome-message {
+  display: none;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background-color: rgba(11, 92, 138, 0.08);
+  border: 1px dashed var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#welcome-message.show {
+  display: block;
+}
+
+/* كلاس بيستخدمه الجافاسكريبت لإخفاء قسم */
+.hidden {
+  display: none;
+}
+
+/* ---------- 8) التذييل ---------- */
+.site-footer {
+  background-color: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 30px 0 40px;
+  margin-top: 20px;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.site-footer h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.copyright {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+/* ---------- 9) التجاوب مع الشاشات الصغيرة ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  .site-header {
+    padding: 34px 0 46px;
+  }
+
+  .card {
+    padding: 20px 18px;
+  }
+
+  .toc {
+    padding: 16px 18px;
+  }
+
+  .toc ul {
+    gap: 4px 16px;
+    font-size: 0.93rem;
+  }
+
+  th, td {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* ---------- عنوان فرعي بين البطاقات ---------- */
+.section-label {
+  margin: 30px 4px 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* الصورة التوضيحية لما تكون SVG جوه الصفحة نفسها */
+figure svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== رأس الصفحة ===== -->
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">تكليف تطبيقات الإنترنت</p>
+      <h1>روبوتات الدردشة (Chatbots) ودورها في تطوير منصات الويب وتجربة المستخدم</h1>
+      <ul class="meta">
+        <li>اسم الطالب: محمد سيد سالم عبد الحميد</li>
+        <li>الرقم الجامعي: 2502914</li>
+        <li>السكشن: 122</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===== فهرس الصفحة ===== -->
+  <nav class="toc container" aria-label="فهرس الصفحة">
+    <h2>فهرس الصفحة</h2>
+    <ul>
+      <li><a href="#intro">المقدمة</a></li>
+      <li><a href="#types">أنواع روبوتات الدردشة</a></li>
+      <li><a href="#how">كيفية عملها</a></li>
+      <li><a href="#role">دورها في تجربة المستخدم</a></li>
+      <li><a href="#examples">أمثلة عملية</a></li>
+      <li><a href="#refs">المراجع والمصادر</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="card" id="intro">
+      <h2>المقدمة</h2>
+      <p>
+        شهدت منصات الويب في الآونة الأخيرة تحولاً جذرياً في كيفية التفاعل بين المستخدمين والموقع.
+        لم تعد المواقع مجرد صفحات ثابته تعرض معلومات فقط، بل أصبحت منصات تفاعلية تعتمد بشكل أساسي
+        على تقديم تجربة مستخدم سريعة والشخصية. ومن أبرز التقنيات التي ساهمت في هذا التحول هي
+        روبوتات الدردشة (Chatbots).
+      </p>
+      <p>
+        تعرف روبوتات الدردشة بأنها برامج كمبيوتر مصممة لمحاكاة المحادثات البشرية عبر النصوص أو
+        الأصوات. وتكمن أهميتها الفائقة في قدرتها على العمل على مدار الساعة (24/7)، وتقديم ردود
+        فورية على استفسارات الزوار، مما يساهم بشكل مباشر في تحسين جودة الدعم الفني وتقليل تكاليف
+        التشغيل وزيادة معدلات تحويل الزوار إلى عملاء.
+      </p>
+    </section>
+
+    <p class="section-label">عرض الموضوع</p>
+
+    <!-- 1. الأنواع + جدول المقارنة -->
+    <section class="card" id="types">
+      <h2>1. أنواع روبوتات الدردشة على الويب</h2>
+      <p>تتنوع روبوتات الدردشة المعتمدة في منصات الويب بحسب طبيعة برمجة النظام وهدفه الاستخدامي:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>الروبوتات القائمة على القواعد</th>
+              <th>الروبوتات المدعومة بالذكاء الاصطناعي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>طريقة العمل</strong></td>
+              <td>سيناريوهات وشبكات قرارات</td>
+              <td>خوارزميات التعلم الآلي و NLP</td>
+            </tr>
+            <tr>
+              <td><strong>مرونة الإجابات</strong></td>
+              <td>ثبات تام ضمن الخيارات المتاحة (محدودة)</td>
+              <td>مرونة عالية وتوليد ردود مخصصة</td>
+            </tr>
+            <tr>
+              <td><strong>التعلم والتطور</strong></td>
+              <td>لا تتعلم تلقائياً وتتطلب تحديثاً يدوياً</td>
+              <td>تتطور باستمرار من خلال تحليل البيانات</td>
+            </tr>
+            <tr>
+              <td><strong>تكلفة وسهولة التطوير</strong></td>
+              <td>منخفضة وسريعة الإعداد</td>
+              <td>أعلى تكلفة وتتطلب تدريب نماذج بيانات</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. كيفية العمل + الصورة -->
+    <section class="card" id="how">
+      <h2>2. كيفية عمل روبوتات الدردشة في واجهات الويب</h2>
+      <p>عندما يتفاعل الزائر مع نافذة المحادثة في الموقع، تمر العملية بالخطوات المتسلسلة التالية:</p>
+      <ol>
+        <li><strong>استقبال مدخلات المستخدم:</strong> إما بالنص الكتابي أو عبر الصوت.</li>
+        <li><strong>معالجة اللغة الطبيعية (NLP):</strong> تحويل النص إلى بيانات يفهمها النظام وتحليل الهدف (Intent) والكيانات (Entities) المذكورة في السؤال.</li>
+        <li><strong>صياغة الإجابة:</strong> الاستعلام من قاعدة البيانات أو استخدام نماذج الذكاء الاصطناعي لتوليد الرد المناسب.</li>
+        <li><strong>عرض الرد:</strong> إرسال النص للمستخدم في أجزاء من الثانية عبر الواجهة البرمجية.</li>
+      </ol>
+
+      <h3>صورة توضيحية</h3>
+      <p>الشكل التالي يوضح تفاعل المستخدم مع واجهة الشات بوت على الويب:</p>
+      <figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="رسم توضيحي: مستخدم بيكتب سؤال والروبوت بيرد عليه جوه الموقع">
+  <rect rx="18" fill="#eaf2f9"/>
+
+  <!-- خطوط توصيل -->
+  <path d="M152 130 H178" stroke="#9dbbd3" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <path d="M316 130 H342" stroke="#9dbbd3" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+
+  <!-- الروبوت -->
+  <path d="M92 100 V82" stroke="#0b5c8a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="92" cy="76" r="7" fill="#d9822b"/>
+  <rect x="52" y="100" width="80" height="66" rx="16" fill="#ffffff" stroke="#0b5c8a" stroke-width="4"/>
+  <circle cx="78" cy="128" r="7" fill="#0b5c8a"/>
+  <circle cx="106" cy="128" r="7" fill="#0b5c8a"/>
+  <rect x="74" y="144" width="36" height="7" rx="3.5" fill="#cfe0ee"/>
+  <rect x="44" y="176" width="96" height="44" rx="10" fill="#ffffff" stroke="#cfe0ee" stroke-width="3"/>
+  <rect x="56" y="190" width="46" height="7" rx="3.5" fill="#cfe0ee"/>
+  <rect x="56" y="202" width="70" height="7" rx="3.5" fill="#e4eef7"/>
+
+  <!-- الموبايل -->
+  <rect x="180" y="24" width="134" height="212" rx="20" fill="#ffffff" stroke="#0b5c8a" stroke-width="5"/>
+  <rect x="232" y="34" width="30" height="6" rx="3" fill="#cfe0ee"/>
+
+  <!-- فقاعات المحادثة -->
+  <rect x="196" y="58" width="82" height="28" rx="14" fill="#cfe0ee"/>
+  <rect x="206" y="68" width="52" height="8" rx="4" fill="#9dbbd3"/>
+  <rect x="212" y="96" width="86" height="28" rx="14" fill="#d9822b" opacity="0.9"/>
+  <rect x="226" y="106" width="56" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
+  <rect x="196" y="134" width="66" height="28" rx="14" fill="#cfe0ee"/>
+  <rect x="210" y="144" width="34" height="8" rx="4" fill="#9dbbd3"/>
+
+  <!-- نقاط الكتابة -->
+  <circle cx="212" cy="184" r="5" fill="#0b5c8a" opacity="0.55"/>
+  <circle cx="228" cy="184" r="5" fill="#0b5c8a" opacity="0.4"/>
+  <circle cx="244" cy="184" r="5" fill="#0b5c8a" opacity="0.25"/>
+
+  <!-- خانة الكتابة -->
+  <rect x="196" y="204" width="92" height="20" rx="10" fill="#eaf2f9" stroke="#cfe0ee" stroke-width="2"/>
+
+  <!-- نافذة الموقع -->
+  <rect x="344" y="78" width="104" height="94" rx="12" fill="#ffffff" stroke="#0b5c8a" stroke-width="4"/>
+  <path d="M344 100 H448" stroke="#cfe0ee" stroke-width="4"/>
+  <circle cx="356" cy="89" r="3" fill="#d9822b"/>
+  <circle cx="366" cy="89" r="3" fill="#9dbbd3"/>
+  <rect x="356" y="112" width="58" height="8" rx="4" fill="#cfe0ee"/>
+  <rect x="356" y="128" width="78" height="8" rx="4" fill="#e4eef7"/>
+  <rect x="356" y="144" width="46" height="8" rx="4" fill="#e4eef7"/>
+  <rect x="408" y="140" width="28" height="20" rx="10" fill="#d9822b" opacity="0.9"/>
+</svg>
+        <figcaption>شكل (1): تفاعل الزائر مع نافذة المحادثة في الموقع.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. الدور في الدعم الفني وتجربة المستخدم -->
+    <section class="card" id="role">
+      <h2>3. دور روبوتات الدردشة في تحسين الدعم الفني وتجربة المستخدم</h2>
+      <p>تساهم إضافة روبوتات الدردشة إلى المنصات الحديثة في تحقيق قيمة مضافة لكل من المستخدم وصاحب الموقع:</p>
+      <ul>
+        <li><strong>الدعم الفني الفوري (24/7):</strong> إلغاء أوقات الانتظار وتقديم الإجابات في أي وقت على مدار اليوم.</li>
+        <li><strong>تخفيف العبء عن فرق الدعم البشرية:</strong> حل المشاكل الشائعة والتكرارية تلقائياً، ليفرغ العنصر البشري للمشاكل المعقدة.</li>
+        <li><strong>تخصيص التجربة (Personalization):</strong> اقتراح منتجات أو خدمات بناءً على سلوك المستخدم وتاريخ تصفحه.</li>
+        <li><strong>أتمتة المهام البسيطة:</strong> مثل تتبع الطلبات، حجز المواعيد، وإلغاء الاشتراكات.</li>
+      </ul>
+    </section>
+
+    <!-- 4. أمثلة عملية -->
+    <section class="card" id="examples">
+      <h2>4. أمثلة عملية لاستخدام الشات بوت في المنصات الإلكترونية</h2>
+      <ul>
+        <li><strong>المتاجر الإلكترونية (E-commerce):</strong> مساعدة الزائر في البحث عن مقاس معين أو تتبع حالة الشحنة فورياً.</li>
+        <li><strong>منصات حجز الطيران والفنادق:</strong> الإجابة عن سياسات الأمتعة وإكمال عملية الحجز فوراً وتأكيد المدفوعات.</li>
+        <li><strong>المنصات التعليمية (E-Learning):</strong> الرد على أسئلة الطلاب حول مواعيد المحاضرات وكيفية تقديم التكاليف وتوفير مصادر إضافية.</li>
+      </ul>
+    </section>
+
+    <!-- ===== قسم التفاعل ===== -->
+    <section class="card interaction" id="interaction">
+      <h2>تفاعل مع الصفحة</h2>
+      <p>جرّب الأزرار دي:</p>
+
+      <div class="actions">
+        <button id="welcome-btn" type="button">اضغط لرسالة الترحيب</button>
+        <button id="toggle-btn" type="button" class="secondary">إخفاء قسم الأمثلة العملية</button>
+        <button id="theme-btn" type="button" class="secondary">الوضع الليلي</button>
+      </div>
+
+      <p id="welcome-message" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="site-footer" id="refs">
+    <div class="container">
+      <h2>المراجع والمصادر</h2>
+      <p>تم الاستعانة بالمراجع التالية في إعداد هذا التقرير:</p>
+      <ul>
+        <li>
+          <a href="https://www.pearson.com" target="_blank" rel="noopener">Russell, S., &amp; Norvig, P. (2020). Artificial Intelligence: A Modern Approach. Pearson</a>
+        </li>
+        <li>
+          <a href="https://www.ibm.com/topics/chatbot" target="_blank" rel="noopener">IBM. (2023). What is a Chatbot?. IBM Topics</a>
+        </li>
+        <li>
+          <a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener">GeeksforGeeks. (2024). Role of AI and Chatbots in Web Development</a>
+        </li>
+        <li>
+          <a href="https://aws.amazon.com/what-is/nlp/" target="_blank" rel="noopener">AWS. (2023). What is Natural Language Processing (NLP)?. Amazon Web Services</a>
+        </li>
+      </ul>
+      <p class="copyright">تكليف تطبيقات الإنترنت - روبوتات الدردشة (Chatbots).</p>
+    </div>
+  </footer>
+
+  <script>
+/* ===================================================
+   ملف الجافاسكريبت (script.js)
+   تفاعلات صفحة البحث
+   =================================================== */
+
+/* ---------- 1) زر رسالة الترحيب ---------- */
+var welcomeBtn = document.getElementById("welcome-btn");
+var welcomeBox = document.getElementById("welcome-message");
+
+welcomeBtn.addEventListener("click", function () {
+  // بنعرف وقت الزيارة عشان نختار التحية المناسبة
+  var hour = new Date().getHours();
+  var greeting;
+
+  if (hour < 12) {
+    greeting = "صباح الخير";
+  } else {
+    greeting = "مساء الخير";
+  }
+
+  welcomeBox.textContent =
+    greeting + "! أهلاً بيك في صفحة البحث. نورت الصفحة، ولو عندك ملاحظة على المحتوى اكتبها لنا.";
+
+  // إظهار صندوق الرسالة
+  welcomeBox.classList.add("show");
+});
+
+/* ---------- 2) إظهار وإخفاء قسم الأمثلة العملية ---------- */
+var toggleBtn = document.getElementById("toggle-btn");
+var examplesSection = document.getElementById("examples");
+
+toggleBtn.addEventListener("click", function () {
+  // toggle بترجع true لو القسم اتخفي
+  var isHidden = examplesSection.classList.toggle("hidden");
+
+  if (isHidden) {
+    toggleBtn.textContent = "إظهار قسم الأمثلة العملية";
+  } else {
+    toggleBtn.textContent = "إخفاء قسم الأمثلة العملية";
+  }
+});
+
+/* ---------- 3) الوضع الليلي ---------- */
+var themeBtn = document.getElementById("theme-btn");
+
+themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    themeBtn.textContent = "الوضع النهاري";
+  } else {
+    themeBtn.textContent = "الوضع الليلي";
+  }
+});
+  </script>
+</body>
+</html>
